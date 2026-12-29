@@ -1,33 +1,50 @@
 # Breast Cancer Prediction using Machine Learning
 
-This repository contains a machine learning project focused on predicting whether a tumor is Malignant or Benign based on diagnostic data. The project involves data preprocessing, exploratory data analysis (EDA), and the implementation of classification algorithms to achieve high accuracy.
+A machine-learning application that predicts whether a breast tumour is **malignant** or **benign** from diagnostic cell-nuclei measurements in the Wisconsin Breast Cancer Diagnostic Dataset.
 
-### Project Overview
+## Overview
 
-The goal of this project is to provide a reliable classification tool to assist in the early detection of breast cancer. Using the Wisconsin Breast Cancer Diagnostic Dataset, we analyze various cell nuclei characteristics to build a predictive model.
+Early, accurate classification supports faster clinical review. This project compares multiple classifiers, evaluates them with metrics that matter for medical screening — especially recall for malignant cases — and serves predictions through a web application.
 
-### Features
+## Features
 
-* Data Cleaning: Handling missing values and encoding categorical labels.
+- Data cleaning, label encoding, and exploratory data analysis
+- Feature-correlation and distribution analysis
+- Comparison of Logistic Regression, Random Forest, and SVM classifiers
+- Evaluation with accuracy, precision, recall, and F1-score
+- Modular `src/` pipeline with experiment tracking artifacts
+- Flask web interface with Docker-ready structure and application tests
 
-* EDA: Visualizing feature correlations and distributions.
+## Tech Stack
 
-* Model Training: Comparison of multiple classifiers (e.g., Logistic Regression, Random Forest, SVM).
+Python · Pandas · NumPy · Scikit-learn · Matplotlib · Seaborn · Flask · Docker
 
-* Evaluation: Detailed metrics including Accuracy, Precision, Recall, and F1-Score.
+## Project Structure
 
-### Tech Stack
+```text
+├── app.py                  # Web application
+├── src/                    # ML pipeline components
+├── notebook/               # EDA and model experiments
+├── templates/              # Web interface templates
+├── artifacts/              # Trained model artifacts
+├── mlruns/                 # Experiment tracking runs
+├── test_app.py             # Application tests
+├── DockerFile
+└── pyproject.toml
+```
 
-* Language: Python
+## Run Locally
 
-* Libraries: Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn
+```bash
+git clone https://github.com/esamuel-91/Breast-Cancer-Prediction-ML-CI-CD.git
+cd Breast-Cancer-Prediction-ML-CI-CD
+python app.py
+```
 
-* Notebook: Jupyter Notebook / Google Colab
+Then open the local address shown in the terminal to submit diagnostic measurements and view the prediction.
 
-### Results
+> Note: This is a portfolio machine-learning project, not a medical device. Predictions must not be used for clinical diagnosis.
 
-The final model achieves an accuracy of approximately 99% (replace with your actual result) on the test set, demonstrating strong performance in identifying malignant cases while minimizing false negatives.
+## Author
 
-### Author
-
-Egglisten Samuel
+**Egglisten Samuel** — Machine Learning Engineer & Data Scientist, Delhi NCR
