@@ -138,7 +138,7 @@ Coverage includes the home page, health endpoint, prediction form, an end-to-end
 ## Docker
 
 ```bash
-docker build -t breast-cancer-predictor .
+docker build -f DockerFile -t breast-cancer-predictor .
 docker run -p 5000:5000 breast-cancer-predictor
 ```
 
