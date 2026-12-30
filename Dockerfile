@@ -1,24 +1,28 @@
 # Breast Cancer Prediction — Flask app image
-FROM python:3.13-slim
+FROM python:3.11-slim
 
 WORKDIR /app
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
-    FLASK_APP=app.py
+    FLASK_APP=app.py \
+    PORT=5000
 
-# Install only runtime dependencies (training/EDA packages are not needed to serve)
+# Install only runtime dependencies (training/EDA packages not needed)
 RUN pip install --no-cache-dir \
     flask \
     pandas \
     numpy \
     scikit-learn \
     mlflow \
-    gunicorn
+    pyyaml \
+    gunicorn \
+    joblib
 
-# Copy application code, templates and trained artifacts
+# Copy application code, config, templates and trained artifacts
 COPY app.py ./
 COPY src ./src
+COPY config ./config
 COPY templates ./templates
 COPY artifacts ./artifacts
 

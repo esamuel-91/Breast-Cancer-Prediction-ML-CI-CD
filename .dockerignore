@@ -6,5 +6,6 @@ __pycache__
 .tox
 .venv
 mlruns
+logs
 notebook
 .DS_Store

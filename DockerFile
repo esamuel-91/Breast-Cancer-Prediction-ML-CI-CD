@@ -1,38 +1,31 @@
-## Stage 1 : Build Stage
-From ghcr.io/astral-sh/uv:python3.13-bookworm-slim as builder
-
-## Set the Working Dir
-WORKDIR /app
-
-## Enable bytecode compilation
-ENV UV_COMPILE_BYTECODE=1
-
-## Copy only the files needed for installation to cache layers. 
-COPY pyproject.toml uv.lock ./
-
-## Install dependencies
-RUN uv sync --frozen --no-install-project --no-dev
-
-## Stage 2 : Final runtime stage
-FROM python:3.13-slim-bookworm
+# Breast Cancer Prediction — Flask app image
+FROM python:3.11-slim
 
 WORKDIR /app
 
-## COPY virtual venv from the builder stage
-COPY --from=builder /app/.venv /app/.venv
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    FLASK_APP=app.py \
+    PORT=5000
 
-## COPY your application code
-COPY . . 
+# Install only runtime dependencies (training/EDA packages not needed)
+RUN pip install --no-cache-dir \
+    flask \
+    pandas \
+    numpy \
+    scikit-learn \
+    mlflow \
+    pyyaml \
+    gunicorn \
+    joblib
 
-## SET environment variables
-ENV PATH="/app/.venv/bin:$PATH"
-ENV FLASK_APP=app.py
-ENV PYTHONUNBUFFERED=1
+# Copy application code, config, templates and trained artifacts
+COPY app.py ./
+COPY src ./src
+COPY config ./config
+COPY templates ./templates
+COPY artifacts ./artifacts
 
-## EXPOSE THE PORT YOUR FLASK APP RUNS
-EXPOSE 5001
+EXPOSE 5000
 
-# Run the application using Gunicorn for production stability
-# Install gunicorn if not in your pyproject.toml: uv pip install gunicorn
 CMD ["gunicorn", "--bind", "0.0.0.0:5000", "app:app"]
-
