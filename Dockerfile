@@ -24,7 +24,9 @@ COPY app.py ./
 COPY src ./src
 COPY config ./config
 COPY templates ./templates
-COPY artifacts ./artifacts
+# Train the model at image build time so the image always ships
+# artifacts produced by the exact code/config in this commit.
+RUN PYTHONPATH=src python -m breast_cancer_prediction.pipeline.training_pipeline
 
 EXPOSE 5000
 
