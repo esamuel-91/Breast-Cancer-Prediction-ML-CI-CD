@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.tox/
+.venv/
+venv/
+mlruns/
+logs/
+.DS_Store
+*.egg-info/
+dist/
+build/
