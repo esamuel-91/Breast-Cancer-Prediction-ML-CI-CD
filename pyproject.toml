@@ -30,6 +30,7 @@ dev = [
 ]
 
 [tool.ruff]
+extend-exclude = ["notebook", "mlruns", "artifacts"]
 line-length = 88
 target-version = "py311"
 

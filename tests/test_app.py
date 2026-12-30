@@ -8,9 +8,6 @@ import pytest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from app import app  # noqa: E402
-from src.breast_cancer_prediction.pipeline.prediction_pipeline import (  # noqa: E402
-    PredictionPipeline,
-)
 
 # A real malignant-case sample from the Wisconsin Breast Cancer dataset.
 MALIGNANT_SAMPLE = {
@@ -28,6 +25,8 @@ MALIGNANT_SAMPLE = {
     "concave_points_worst": 0.2654, "symmetry_worst": 0.4601,
     "fractal_dimension_worst": 0.1189,
 }
+
+
 
 
 @pytest.fixture
@@ -58,10 +57,6 @@ def test_prediction_form(client):
     assert b"fractal_dimension_worst" in response.data
 
 
-@pytest.mark.skipif(
-    not PredictionPipeline().artifacts_available,
-    reason="Model artifacts not trained yet",
-)
 def test_prediction_endpoint(client):
     """Valid malignant sample returns a prediction result."""
     response = client.post("/predict", data=MALIGNANT_SAMPLE)
